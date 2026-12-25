@@ -205,6 +205,10 @@
                 </div>
             </div>
             <div class="group">
+                <label>attach</label>
+                <div><input type="text" name="attach" value="<?php echo 100; ?>" /></div>
+            </div>
+            <div class="group">
                 <label>&nbsp;</label>
                 <input type='hidden' name='action' value='gateway_pay' />
                 <div><input type="submit" value="submit" /> </div>

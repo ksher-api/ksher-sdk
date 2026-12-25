@@ -54,7 +54,8 @@ if ($action == 'native_pay') {
 		'product_name' => $_POST['product_name'],
         'refer_url' => 'http://www.ksher.cn',
 		"mch_notify_url" => 'http://' . $_SERVER['HTTP_HOST'] . "/test/demo/demo_notify.php",
-		'device' => 'PC'
+		'device' => 'PC',
+		'attach' => $_POST['attach'],
 	);
 
     $gateway_pay_response = $class->gateway_pay($gateway_pay_data);
