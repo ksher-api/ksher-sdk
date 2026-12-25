@@ -8,7 +8,7 @@ namespace netcoreConsole
 {
     class Program
     {
-        static string appid = "mch32625";
+        static string appid = "mch12345";
         static string privatekey = @"d:\repo\ksher-sdk\netcore\ksherpay\netcoreConsole\mch_privkey.pem";
         static string pubkey = @"d:\repo\ksher-sdk\netcore\ksherpay\netcoreConsole\ksher_pubkey.pem"; // Ksher public key: please contact Ksher to get it
 
