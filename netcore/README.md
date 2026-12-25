@@ -16,13 +16,16 @@ The KsherPay project is already built and ready to generate DLLs for integration
 
 - Your private key.
 
+- The Ksher public key. The SDK does not include the Ksher public key. Please contact Ksher to get the Ksher public key.
+
 ## How to test
 
-- Change configuration private key location and appid 
+- Change configuration private key location, Ksher public key location and appid
 
 ```csharp
 static string appid = "mch32625";
 static string privatekey = @"d:\repo\ksher-sdk\netcore\ksherpay\netcoreConsole\mch_privkey.pem";
+static string pubkey = @"d:\repo\ksher-sdk\netcore\ksherpay\netcoreConsole\ksher_pubkey.pem"; // Ksher public key: please contact Ksher to get it
 ```
 
 - run project

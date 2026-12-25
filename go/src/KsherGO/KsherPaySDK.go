@@ -58,16 +58,12 @@ type KsherResp struct {
 //
 // Client    creates the new client instance, the returned value is valid when error is nil.
 // error    it's nil if no error, otherwise it's an error object.
-func New(appId string, privateKey []byte) *Client {
+func New(appId string, privateKey []byte, publicKey []byte) *Client {
 	// Ksher client
 	client := &Client{
 		AppId:      appId,
 		PrivateKey: privateKey,
-		PublicKey: []byte(`
------BEGIN PUBLIC KEY-----
-MFwwDQYJKoZIhvcNAQEBBQADSwAwSAJBAL7955OCuN4I8eYNL/mixZWIXIgCvIVE
-ivlxqdpiHPcOLdQ2RPSx/pORpsUu/E9wz0mYS2PY7hNc2mBgBOQT+wUCAwEAAQ==
------END PUBLIC KEY-----`),
+		PublicKey:  publicKey, // Ksher public key: please contact Ksher to get it
 	}
 
 	return client
@@ -137,6 +133,9 @@ func KsherSign(params url.Values, privateKeyData []byte) (sign string, err error
 
 //签名检验
 func KsherVerify(resp KsherResp, publicKeyData []byte) error {
+	if len(publicKeyData) == 0 {
+		return errors.New("Ksher public key is not set. Please contact Ksher to get the Ksher public key.")
+	}
 	sign, err := hex.DecodeString(resp.Sign)
 	var keys []string
 	for key, value := range resp.Data {

@@ -16,11 +16,13 @@ public class Main
             "UwIgdTpxpVYZQdvI3V5Vuh9fv/tz3QxgNLw0FtFNO44YOCECIQCg3a7gp/Qs5cLt\n" +
             "DdzPNZaHLFG0RzQQ1EWt8nBF/RU5+wIgXCAgBMTxT4Yc9/KDPSgEnAt89o4Ah3G6\n" +
             "nXHfxSzASX8=\n";
+    // Ksher public key: please contact Ksher to get it
+    private static final String publicKey = "";
   
     public static void main( String[] args )
     {
 
-            ksher_pay_sdk ksherPay = new ksher_pay_sdk(appid, privateKey);
+            ksher_pay_sdk ksherPay = new ksher_pay_sdk(appid, privateKey, publicKey);
             String mchOrderNo = java.util.UUID.randomUUID().toString();
             Integer total_fee = 100;
             try{

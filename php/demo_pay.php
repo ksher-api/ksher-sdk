@@ -14,7 +14,9 @@ IATE8U+GHPfygz0oBJwLfPaOAIdxup1x38UswEl/
 EOD;
 
 set_time_limit(0);
-$class = new KsherPay($appid, $privatekey);
+// Ksher public key: please contact Ksher to get it
+$pubkey = file_get_contents(__DIR__ . '/ksher_pubkey.pem');
+$class = new KsherPay($appid, $privatekey, '3.0.0', $pubkey);
 $action = isset($_POST['action']) ? $_POST['action'] : '';
 
 if ($action == 'native_pay') {

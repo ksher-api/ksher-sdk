@@ -45,11 +45,12 @@ public class ksher_pay_sdk {
     //定义签名算法
     private final String KEY_RSA_SIGNATURE = "MD5withRSA";
     private final java.text.SimpleDateFormat timeStampFormat = new java.text.SimpleDateFormat("yyyyMMddHHmmss");
-    private final String publicKey = "MFwwDQYJKoZIhvcNAQEBBQADSwAwSAJBAL7955OCuN4I8eYNL/mixZWIXIgCvIVEivlxqdpiHPcOLdQ2RPSx/pORpsUu/E9wz0mYS2PY7hNc2mBgBOQT+wUCAwEAAQ==";
+    private final String publicKey; // Ksher public key: please contact Ksher to get it
 
-    public ksher_pay_sdk(String appid, String privateKey) {
+    public ksher_pay_sdk(String appid, String privateKey, String publicKey) {
         this.appid = appid;
         this.privateKey = privateKey;
+        this.publicKey = publicKey;
     }
 
     /**
@@ -131,8 +132,11 @@ public class ksher_pay_sdk {
         boolean flag = false;
         //将私钥加密数据字符串转换为字节数组
         byte[] dataByte = getParamsSort(data);
-        // 解密由base64编码的公钥
-        byte[] publicKeyBytes = Base64.decodeBase64(publicKey.getBytes());
+        if (publicKey == null || publicKey.trim().isEmpty()) {
+            throw new Exception("Ksher public key is not set. Please contact Ksher to get the Ksher public key.");
+        }
+        // 解密由base64编码的公钥（可传 PEM 全文或其中的 base64）
+        byte[] publicKeyBytes = Base64.decodeBase64(publicKey.replaceAll("-----[A-Z ]+-----", "").getBytes());
         // 构造X509EncodedKeySpec对象
         X509EncodedKeySpec keySpec = new X509EncodedKeySpec(publicKeyBytes);
         // 指定的加密算法

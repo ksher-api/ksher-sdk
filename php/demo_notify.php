@@ -14,7 +14,9 @@ IATE8U+GHPfygz0oBJwLfPaOAIdxup1x38UswEl/
 EOD;
 
 $time = date("Y-m-d H:i:s", time());
-$class = new KsherPay($appid, $privatekey);
+// Ksher public key: please contact Ksher to get it
+$pubkey = file_get_contents(__DIR__ . '/ksher_pubkey.pem');
+$class = new KsherPay($appid, $privatekey, '3.0.0', $pubkey);
 
 //1.接收参数
 $input = file_get_contents("php://input");

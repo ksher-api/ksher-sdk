@@ -9,6 +9,7 @@ package main
 import (
 	"KsherPaySDK_go/src/KsherGO"
 	"fmt"
+	"io/ioutil"
 	//"strings"
 	//"time"
 )
@@ -26,7 +27,12 @@ IATE8U+GHPfygz0oBJwLfPaOAIdxup1x38UswEl/
 `)
 
 func main() {
-	client := KsherGO.New(appId, privateKey)
+	// Ksher public key: please contact Ksher to get it
+	publicKey, err := ioutil.ReadFile("ksher_pubkey.pem")
+	if err != nil {
+		panic(err)
+	}
+	client := KsherGO.New(appId, privateKey, publicKey)
 	// Create a new scanner that reads from the console
 	// scanner := bufio.NewScanner(os.Stdin)
 

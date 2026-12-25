@@ -10,10 +10,11 @@ namespace netcoreConsole
     {
         static string appid = "mch32625";
         static string privatekey = @"d:\repo\ksher-sdk\netcore\ksherpay\netcoreConsole\mch_privkey.pem";
+        static string pubkey = @"d:\repo\ksher-sdk\netcore\ksherpay\netcoreConsole\ksher_pubkey.pem"; // Ksher public key: please contact Ksher to get it
 
         static void Main(string[] args)
         {
-            Ksherpay.Ksherpay ksherpay = new Ksherpay.Ksherpay(appid, privatekey);
+            Ksherpay.Ksherpay ksherpay = new Ksherpay.Ksherpay(appid, privatekey, pubkey);
             string cmd = "";
 
             while (cmd != "99")

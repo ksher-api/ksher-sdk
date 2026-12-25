@@ -44,3 +44,10 @@ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ```
 - Private Key format PKCS8 use in java will start with `-----BEGIN PRIVATE KEY-----`
 
+## Ksher public key
+
+The SDK does not include the Ksher public key. Please contact Ksher to get the Ksher public key. Pass it (the key text) as the third argument:
+
+```java
+ksher_pay_sdk ksherPay = new ksher_pay_sdk(appid, privateKey, publicKey);
+```

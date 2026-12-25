@@ -26,16 +26,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <None Remove="ksher_pubkey.pem" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <EmbeddedResource Include="ksher_pubkey.pem">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </EmbeddedResource>
-  </ItemGroup>
-
-  <ItemGroup>
     <PackageReference Include="Newtonsoft.Json" Version="13.0.1" />
     <PackageReference Include="Portable.BouncyCastle" Version="1.9.0" />
   </ItemGroup>

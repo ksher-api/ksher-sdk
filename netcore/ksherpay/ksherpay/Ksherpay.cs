@@ -18,12 +18,13 @@ namespace Ksherpay
         public string Appid;
         public string Privatekey;
 
-        public string Pubkey = System.AppDomain.CurrentDomain.BaseDirectory + Path.DirectorySeparatorChar + @"ksher_pubkey.pem";
+        public string Pubkey; // Ksher public key file path: please contact Ksher to get it
 
-        public Ksherpay(string appid, string privatekey)
+        public Ksherpay(string appid, string privatekey, string pubkey)
         {
             Appid = appid;
             Privatekey = privatekey;
+            Pubkey = pubkey;
         }
         public string gateway_pay(IDictionary<string, string> parameters)
         {
@@ -284,6 +285,10 @@ namespace Ksherpay
 
         public bool SignResponse(IDictionary<string, string> parameters, string signature)
         {
+            if (string.IsNullOrEmpty(Pubkey))
+            {
+                throw new InvalidOperationException("Ksher public key is not set. Please contact Ksher to get the Ksher public key.");
+            }
             string query = sortText(parameters);
             AsymmetricKeyParameter pubpair = ReadPublickey(Pubkey);
             ISigner sig = SignerUtilities.GetSigner("MD5withRSA");

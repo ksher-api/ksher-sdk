@@ -9,21 +9,15 @@ class KsherPay
     public $pay_domain;
     public $gateway_domain;
 
-    public function __construct($appid = '', $privatekey = '', $version = '3.0.0')
+    public function __construct($appid = '', $privatekey = '', $version = '3.0.0', $pubkey = '')
     {
         $this->time = date("YmdHis", time());
         $this->appid = $appid;
         $this->privatekey = $privatekey;
+        $this->pubkey = $pubkey; // Ksher public key: please contact Ksher to get it
         $this->version = $version;
         $this->pay_domain = 'https://api.mch.ksher.net/KsherPay';
         $this->gateway_domain = 'https://gateway.ksher.com/api';
-
-        $this->pubkey = <<<EOD
------BEGIN PUBLIC KEY-----
-MFwwDQYJKoZIhvcNAQEBBQADSwAwSAJBAL7955OCuN4I8eYNL/mixZWIXIgCvIVE
-ivlxqdpiHPcOLdQ2RPSx/pORpsUu/E9wz0mYS2PY7hNc2mBgBOQT+wUCAwEAAQ==
------END PUBLIC KEY-----
-EOD;
     }
 
     /**
@@ -69,6 +63,9 @@ EOD;
      */
     public function verify_ksher_sign($data, $sign)
     {
+        if (empty($this->pubkey)) {
+            throw new Exception("Ksher public key is not set. Please contact Ksher to get the Ksher public key.");
+        }
         $sign = pack("H*", $sign);
         $message = self::paramData($data);
     
